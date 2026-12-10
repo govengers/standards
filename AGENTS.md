@@ -28,6 +28,7 @@ This repo is the govengers Go standards: principles in `MANIFESTO.md`, graded ru
 | WebSocket, broadcasts | `rules/service/realtime.md` |
 | tests, test speed, CI time | `rules/core/testing.md` (govengers/postgrestest) |
 | startup, shutdown, Dockerfile, CI | `rules/service/layout.md`, `rules/service/deployment.md`, `rules/core/toolchain.md`; start from `templates/` |
+| `AGENTS.md`, `CLAUDE.md`, a document that says how an area works, a brief for another agent | `rules/core/agents.md` |
 | a new application derived from a template application | `playbooks/deriving-an-application.md` |
 
 The non-negotiables, in one line each:
