@@ -43,6 +43,7 @@ exceptions:             # deliberate deviations, each with a reason
 | [resilience.md](rules/core/resilience.md) | `RES` | timeouts, retries, idempotency for outbound calls |
 | [testing.md](rules/core/testing.md) | `TST` | what to test per layer, hermetic tests, the test cache, coverage, end-to-end suites and when to skip them, one PostgreSQL per run, test times reported per test, the ten-minute hot path, browser journeys selected by the change, the alert on a red nightly |
 | [toolchain.md](rules/core/toolchain.md) | `TCH` | Go version, modules, tools, lint, justfile |
+| [agents.md](rules/core/agents.md) | `AGT` | the instruction file a coding agent loads (`AGENTS.md`, `CLAUDE.md`): a core under a byte budget, a routing table that names every area document, both held by a test |
 
 ### library - reusable modules
 

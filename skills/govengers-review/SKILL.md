@@ -90,7 +90,7 @@ Buckets, by topic. Spawn every bucket of the profile in **one message** so they 
 |--------|-----------|---------|
 | readability | `core/naming.md`, `core/functions.md`, `core/comments.md`, `core/design.md` | all |
 | errors | `core/errors.md`, `core/concurrency.md`, `core/resilience.md` | all |
-| tests-toolchain | `core/testing.md`, `core/toolchain.md` | all |
+| tests-toolchain | `core/testing.md`, `core/toolchain.md`, `core/agents.md` | all |
 | library | `library/library.md` | library |
 | architecture | `service/architecture.md`, `service/layout.md`, `service/configuration.md`, `service/api.md`, `service/auth.md`, `service/deployment.md` | service |
 | data | `service/data-access.md`, `service/data-integrity.md` | service |
