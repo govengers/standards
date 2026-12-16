@@ -42,7 +42,7 @@ jobs:
       bun-version: "1.4.4"
       recipes: '["generate-check", "db-check", "openapi-check"]' # each in its own job
       browser: ui-e2e # the browser journeys the change needs, one job per shard (TST-020)
-      hot-path-seconds: 600 # TST-018: the cap from the run's start to the pushed image; fails the run over it
+      hot-path-seconds: 600 # TST-018: the cap on the run time from the run's start to the pushed image; fails the run over it
       budget-warm-seconds: 300 # early warning over 5 minutes (+20 %) with warm caches, never a failure
       budget-cold-seconds: 480 # and over 8 minutes cold
     permissions:
