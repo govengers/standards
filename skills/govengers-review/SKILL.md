@@ -92,7 +92,7 @@ Buckets, by topic. Spawn every bucket of the profile in **one message** so they 
 | errors | `core/errors.md`, `core/concurrency.md`, `core/resilience.md` | all |
 | tests-toolchain | `core/testing.md`, `core/toolchain.md`, `core/agents.md` | all |
 | library | `library/library.md` | library |
-| architecture | `service/architecture.md`, `service/layout.md`, `service/configuration.md`, `service/api.md`, `service/auth.md`, `service/deployment.md` | service |
+| architecture | `service/architecture.md`, `service/layout.md`, `service/configuration.md`, `service/api.md`, `service/auth.md`, `service/deployment.md`, `service/frontend.md` | service |
 | data | `service/data-access.md`, `service/data-integrity.md` | service |
 | integrations | `service/jobs.md`, `service/events.md`, `service/storage.md`, `service/mail.md`, `service/documents.md` | service |
 | observability | `service/logging.md`, `service/metrics.md`, `service/tracing.md`, `service/observability.md`, `service/realtime.md` | service |
