@@ -73,7 +73,7 @@ exceptions:             # deliberate deviations, each with a reason
 | [mail.md](rules/service/mail.md) | `MAIL` | mail with govengers/mail: compiled MJML templates, mail as a job with a reference payload |
 | [documents.md](rules/service/documents.md) | `DOC` | PDF and images from Typst templates with govengers/typst, user text as data |
 | [deployment.md](rules/service/deployment.md) | `DEP` | Docker build, single binary, runtime image |
-| [frontend.md](rules/service/frontend.md) | `UI` | plain Vue 3 on Vite, components copied from govengers/ui, no meta-framework or UI library |
+| [frontend.md](rules/service/frontend.md) | `UI` | plain Vue 3 on Vite, components copied from govengers/ui, no meta-framework or UI library; govengers/ui is the source of truth for every interface decision |
 
 ## Standard stack (service profile)
 
@@ -94,5 +94,5 @@ exceptions:             # deliberate deviations, each with a reason
 | Metrics, health | Prometheus (`client_golang`) through `github.com/govengers/telemetry`, own registry, `/metrics` on an internal port; probes from `telemetry/health`; pgx tracer and pool collector from `telemetry/pgxadapter` |
 | Tracing | OpenTelemetry, traces only, through `github.com/govengers/telemetry/tracing` |
 | Tasks | justfile |
-| Frontend | plain Vue 3 + TypeScript on Vite, components copied from [`govengers/ui`](https://github.com/govengers/ui); no meta-framework, UI library or CSS framework (no Nuxt, no Quasar) (UI-001). Built with Bun and embedded in the binary; in development the Vite dev server proxies API and login routes to the Go server (DEP-001) |
+| Frontend | plain Vue 3 + TypeScript on Vite, components copied from [`govengers/ui`](https://github.com/govengers/ui); no meta-framework, UI library or CSS framework (no Nuxt, no Quasar) (UI-001); look, page patterns, motion and accessibility as [govengers/ui](https://govengers.github.io/ui/) decides them (UI-002). Built with Bun and embedded in the binary; in development the Vite dev server proxies API and login routes to the Go server (DEP-001) |
 | Deploy | multi-stage Docker, single binary with embedded frontend, distroless runtime |

@@ -30,7 +30,7 @@ Starting points for a new govengers repo. Copy the folder of the profile, replac
 
 ## What `ui-e2e` expects of the frontend
 
-The template ships no frontend, as for `test-typescript`: the first service is the worked example and runs this recipe text. The frontend is plain Vue 3 on Vite with components copied from [govengers/ui](https://github.com/govengers/ui) (UI-001). The harness contract:
+The template ships no frontend, as for `test-typescript`: the first service is the worked example and runs this recipe text. The frontend is plain Vue 3 on Vite with components copied from [govengers/ui](https://github.com/govengers/ui) (UI-001); `node copy.mjs start <look>` sets it up (UI-002). The harness contract:
 
 - `@playwright/test` pinned in `ui/package.json`.
 - `ui/playwright.config.ts` with `testDir: 'e2e'` and a `globalSetup` that starts the binary in `E2E_SERVER` on a scratch database of the launcher's PostgreSQL (`POSTGRESTEST_URL`) and exports the base URL. A further Go program it runs goes into `browser_binaries`, and the recipe passes its path in `sandbox/ui-e2e/` as it passes `E2E_SERVER`, so what the key hashes is what runs.
