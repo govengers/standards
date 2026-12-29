@@ -12,7 +12,7 @@ A service without a frontend has nothing to grade here.
 
 The frontend is Vue 3 and TypeScript, built by Vite with Bun. Its components come from govengers/ui, which is not a package: copy the directory you need into the project and keep the header line that names the source commit. A copy is the project's own, so a local fix travels nowhere first and an upstream change breaks nothing. One component set also makes the products of the org look and behave the same.
 
-A new frontend starts with the copy command, `node copy.mjs start <look>` from [govengers.github.io/ui](https://govengers.github.io/ui/), and gets every further piece and page the same way; an agent reads [llms.txt](https://govengers.github.io/ui/llms.txt) first. [INDEX.md](https://github.com/govengers/ui/blob/main/INDEX.md) finds a piece by intent. What copied pieces need (`vue-router`, `vue-i18n`, `date-fns`, the generated livewire client) is not a UI library, and neither is a library for one job no piece covers.
+A new frontend starts with the copy command, `bun copy.ts start <look>` from [govengers.github.io/ui](https://govengers.github.io/ui/), and gets every further piece and page the same way; an agent reads [llms.txt](https://govengers.github.io/ui/llms.txt) first. [INDEX.md](https://github.com/govengers/ui/blob/main/INDEX.md) finds a piece by intent. What copied pieces need (`vue-router`, `vue-i18n`, `date-fns`, the generated livewire client) is not a UI library, and neither is a library for one job no piece covers.
 
 An application already built on another framework or UI library waives this rule in `.govengers.yml` with that reason. A new application does not.
 
@@ -55,4 +55,53 @@ The reviewer runs the copy's own gate and judges pages with the review workbook 
 
 <!-- good: the piece, which carries states, focus, motion and both themes -->
 <Button variant="primary" type="submit" :loading="saving" data-action="saveInvoice">Save invoice</Button>
+```
+
+### UI-003 Write every script of the frontend in TypeScript and run it with Bun
+
+- **Severity:** must
+- **Principle:** P2, P8
+- **Check:** a `.mjs`, `.cjs` or `.js` file written by hand under `ui/` or in a script folder of the repo; `node`, `npm`, `npx`, `pnpm` or `yarn` in a `package.json` script, a justfile, a workflow or a document that says how to work here; a `package-lock.json`, `pnpm-lock.yaml` or `yarn.lock` beside `bun.lock`; a build step that turns a script into JavaScript before it runs.
+
+Bun installs, runs scripts and tests, and reads TypeScript as it is written. One runtime means one lock file, one command to learn and types in the scripts, too: what a script reads and writes is checked like the application. What a tool brings itself stays as it is: Vite runs under Node where its own command says so, so code in `vite.config.ts` uses `node:` modules and nothing from `Bun`.
+
+```jsonc
+// bad
+"scripts": { "import": "node scripts/import.mjs" }
+
+// good
+"scripts": { "import": "bun scripts/import.ts" }
+```
+
+### UI-004 Let the people who use a product tell it what is wrong, inside the product
+
+- **Severity:** must
+- **Principle:** P7
+- **Check:** a frontend without "Send feedback" on every page for a signed-in person, or without the page where administrators read and answer it; reports that only go to a mail address, a chat or an outside service; a create endpoint for reports without a body limit or without the actor from the session; the feature switched off in `src/feedback.ts` without a line that says who asked for that.
+
+Who is stopped by a problem reports it in the second it happens or never. govengers/ui brings the whole of it, and a project started with the copy command has it: the form `FeedbackCapture`, which takes the page, the browser, recent errors and a picture along and masks secrets, and the page `Feedback`, where reports are read, answered and closed. The server keeps them in a table of its own like any other business object. It is there in every environment, production included, and is taken out only on request.
+
+```ts
+// bad: src/App.vue sends people away
+<a href="mailto:support@example.com">Problem?</a>
+
+// good: src/feedback.ts, read by the menu, the router and main.ts
+export const feedback = { users: true, commentary: 'dev' }
+```
+
+### UI-005 Give developers the spoken commentary on development systems, and nobody else in production
+
+- **Severity:** must
+- **Principle:** P3, P10
+- **Check:** a frontend without `Commentary` from govengers/ui on its development systems; a tool for developers that decides where it is by a build variable, a host name or a flag of its own instead of `ui/stage.ts`; a server that does not write `<meta name="stage" content="dev">` into `index.html` on a deployed development system, or writes it in production; the commentary open in production to anybody but administrators; a recording, a transcript or a picture from `.feedback/` in the repo, a ticket or a pull request.
+
+Saying "this button is too small" while pointing at it takes a second; writing down which button, on which page, in which file takes minutes, so it does not happen. The tool records voice, pointer and presses on one clock, the dev server puts them into the project, and an agent makes quick fixes and larger tasks of them with the workbook `work-through-feedback`.
+
+One build runs on every system, so the server says which one it is, from its configuration. What nobody has said is production. The voice goes to a transcription service unless the project names one of its own: record on test data.
+
+```go
+// good: the server marks its page on a development system
+if server.options.Stage == StageDevelopment {
+	indexHTML = bytes.Replace(indexHTML, []byte("</head>"), []byte(`<meta name="stage" content="dev"></head>`), 1)
+}
 ```
