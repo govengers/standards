@@ -26,7 +26,7 @@ This repo is the govengers Go standards: principles in `MANIFESTO.md`, graded ru
 | tracing | `rules/service/tracing.md` (govengers/telemetry/tracing) |
 | version reporting, profiling | `rules/service/observability.md` |
 | WebSocket, broadcasts | `rules/service/realtime.md` |
-| frontend (`ui/`): a new one, a page, a component, a dependency | `rules/service/frontend.md` (govengers/ui), `rules/service/deployment.md` |
+| frontend (`ui/`): a new one, a page, a component, a dependency | `rules/service/frontend.md`, then https://govengers.github.io/ui/llms.txt, the source of truth for the interface; `rules/service/deployment.md` |
 | tests, test speed, CI time | `rules/core/testing.md` (govengers/postgrestest) |
 | startup, shutdown, Dockerfile, CI | `rules/service/layout.md`, `rules/service/deployment.md`, `rules/core/toolchain.md`; start from `templates/` |
 | `AGENTS.md`, `CLAUDE.md`, a document that says how an area works, a brief for another agent | `rules/core/agents.md` |
